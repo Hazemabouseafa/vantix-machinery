@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Precision production line</title><desc id="desc">Stylized pharmaceutical filling line with glass vials and industrial equipment.</desc>
+  <defs>
+    <linearGradient id="machine" x1="250" x2="780" y1="85" y2="560" gradientUnits="userSpaceOnUse"><stop stop-color="#d7e2ef"/><stop offset=".44" stop-color="#738da9"/><stop offset="1" stop-color="#253d5b"/></linearGradient>
+    <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".82"/><stop offset="1" stop-color="#86b6df" stop-opacity=".18"/></linearGradient>
+    <linearGradient id="belt" x1="270" x2="785" y1="420" y2="560" gradientUnits="userSpaceOnUse"><stop stop-color="#ff9a47"/><stop offset=".2" stop-color="#d8e2ec"/><stop offset="1" stop-color="#68819c"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" stroke="#d9e7f5" stroke-opacity=".16"/></pattern>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <ellipse cx="570" cy="510" fill="#0c1220" opacity=".42" rx="340" ry="40" filter="url(#blur)"/>
+  <path d="M75 523h800M110 562h745" stroke="#7990aa" stroke-opacity=".65" stroke-width="3"/>
+  <path d="M130 70h666v345H130z" fill="url(#grid)" stroke="#d9e7f5" stroke-opacity=".34"/>
+  <path d="M156 99h185v250H156zM353 99h127v250H353zM493 99h265v250H493z" fill="#0b2340" fill-opacity=".44" stroke="#d9e7f5" stroke-opacity=".38" stroke-width="2"/>
+  <path d="M180 130h137v4H180zm0 15h137v3H180zm0 15h99v3H180z" fill="#b9cadd" fill-opacity=".45"/>
+  <path d="M384 126h63v172h-63z" fill="url(#machine)"/><path d="M376 122h79v12h-79zm14-23h50v23h-50zm-5 199h67v18h-67z" fill="#d8e2ec"/><path d="M395 104h29v6h-29z" fill="#ff7a1a"/>
+  <path d="M523 132h208v176H523z" fill="url(#machine)"/><path d="M512 115h231v20H512zm17 193h197v17H529z" fill="#b9cadd"/><path d="M555 164h135v12H555zm0 22h135v3H555z" fill="#193857" opacity=".7"/>
+  <path d="M568 180v85m53-85v85m52-85v85" stroke="#eaf2fa" stroke-width="6"/><path d="M568 262h105" stroke="#ff7a1a" stroke-width="4"/>
+  <path d="M105 420 288 340h496l81 80-181 89H204z" fill="url(#belt)" stroke="#d9e7f5" stroke-opacity=".78" stroke-width="3"/>
+  <path d="m173 422 122-51h450l69 49-129 64H263z" fill="#132945" stroke="#cad8e7" stroke-width="2"/>
+  <path d="M210 425h566" stroke="#ff7a1a" stroke-width="4"/>
+  <g stroke="#eef6ff" stroke-width="3">
+    <path d="M280 405v-68q0-11 11-11h31q11 0 11 11v68" fill="url(#glass)"/><path d="M286 326h40v-13h-40zm8-17h24v-12h-24z" fill="#eff6fd"/>
+    <path d="M360 405v-77q0-12 12-12h32q12 0 12 12v77" fill="url(#glass)"/><path d="M367 316h42v-13h-42zm9-17h24v-12h-24z" fill="#eff6fd"/>
+    <path d="M445 405v-82q0-13 13-13h34q13 0 13 13v82" fill="url(#glass)"/><path d="M453 310h44v-14h-44zm10-18h24v-13h-24z" fill="#eff6fd"/>
+    <path d="M535 405v-87q0-14 14-14h37q14 0 14 14v87" fill="url(#glass)"/><path d="M543 304h48v-14h-48zm12-18h24v-14h-24z" fill="#eff6fd"/>
+    <path d="M630 405v-92q0-15 15-15h39q15 0 15 15v92" fill="url(#glass)"/><path d="M639 295h51v-15h-51zm13-19h25v-15h-25z" fill="#eff6fd"/>
+    <path d="M728 405v-96q0-16 16-16h41q16 0 16 16v96" fill="url(#glass)"/><path d="M738 287h53v-15h-53zm14-19h25v-15h-25z" fill="#eff6fd"/>
+  </g>
+  <g fill="#ff7a1a"><circle cx="306" cy="349" r="3"/><circle cx="387" cy="344" r="3"/><circle cx="475" cy="339" r="3"/><circle cx="567" cy="333" r="3"/><circle cx="663" cy="326" r="3"/><circle cx="760" cy="318" r="3"/></g>
+  <path d="M203 510v60m88-77v77m386-77v77m89-77v77" stroke="#90a5bb" stroke-width="7"/><path d="M191 569h117m359 0h116" stroke="#d9e7f5" stroke-width="4"/>
+  <path d="M86 204h30m-30 14h17m731-71h34m-34 14h20" stroke="#ff7a1a" stroke-width="3"/>
+  <circle cx="836" cy="368" r="50" stroke="#d9e7f5" stroke-opacity=".45"/><circle cx="836" cy="368" r="5" fill="#ff7a1a"/>
+</svg>

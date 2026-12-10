@@ -1,0 +1,3 @@
+<?php get_header(); ?>
+<main class="container" id="main-content" style="padding:160px 0 100px;min-height:60vh"><p class="eyebrow">VANTIX MACHINERY</p><h1 class="section-title">Your partner in industrial solutions.</h1><?php if ( have_posts() ) : while ( have_posts() ) : the_post(); ?><article <?php post_class(); ?>><h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2><?php the_excerpt(); ?></article><?php endwhile; the_posts_pagination(); else : ?><p>Use the homepage sections to explore VANTIX MACHINERY's supply scope and approach.</p><?php endif; ?></main>
+<?php get_footer(); ?>

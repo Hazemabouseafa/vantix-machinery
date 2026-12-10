@@ -1,0 +1,54 @@
+# WordPress local configuration (contains database credentials and auth salts)
+work/vantix-wp/wp-config.php
+wp-config.php
+
+# Environment variables, credentials, and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+work/vantix-admin-local.txt
+*credentials*.txt
+*credentials*.json
+*secret*.txt
+*secret*.json
+*password*.txt
+
+# Local SQLite database runtime files (contain local user hashes and runtime state)
+work/vantix-wp-data/*.sqlite
+work/vantix-wp-data/*.sqlite3
+work/vantix-wp-data/*.db
+work/vantix-wp-data/*.sqlite-wal
+work/vantix-wp-data/*.sqlite-shm
+work/vantix-wp-data/*.sqlite-journal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+
+# Logs and temporary runtime files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+work/node-probe.txt
+work/vantix-wp/wp-content/debug.log
+
+# WordPress runtime cache and upgrade temp directories
+work/vantix-wp/wp-content/cache/
+work/vantix-wp/wp-content/wflogs/
+work/vantix-wp/wp-content/upgrade/
+
+# Downloaded upstream archives and skill tree caches (reproducible via work/download-local-assets.js)
+work/downloads/
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini

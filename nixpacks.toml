@@ -1,0 +1,9 @@
+[phases.install]
+cmds = ["echo 'Using bundled WordPress core, SQLite plugin, and VANTIX Machinery theme'"]
+
+[phases.build]
+cmds = [
+  "cp -f deploy/wp-config.container.php work/vantix-wp/wp-config.php",
+  "mkdir -p work/vantix-wp-data work/vantix-wp/wp-content/uploads",
+  "chmod -R 0777 work/vantix-wp-data work/vantix-wp/wp-content/uploads"
+]

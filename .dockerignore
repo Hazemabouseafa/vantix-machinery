@@ -1,0 +1,11 @@
+.git
+.gitignore
+work/downloads
+work/vantix-admin-local.txt
+work/vantix-wp/wp-config.php
+work/vantix-wp-data/*.sqlite*
+work/node-probe.txt
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

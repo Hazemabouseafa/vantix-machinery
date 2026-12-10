@@ -1,0 +1,107 @@
+<?php
+/**
+ * Idempotent CLI bootstrapper for VANTIX Machinery WordPress (SQLite).
+ *
+ * Initializes WordPress tables and activates the VANTIX Machinery theme + SQLite plugin
+ * if the database does not exist yet. Never overwrites an existing database and never logs secrets.
+ */
+
+if ( PHP_SAPI !== 'cli' ) {
+	http_response_code( 403 );
+	exit( "CLI only\n" );
+}
+
+define( 'VANTIX_BOOTSTRAPPING', true );
+define( 'WP_INSTALLING', true );
+
+$wp_root = ( isset( $argv[1] ) && '' !== $argv[1] ) ? $argv[1] : getenv( 'VANTIX_WP_ROOT' );
+if ( ! $wp_root || ! is_dir( $wp_root ) ) {
+	$candidate_parent = dirname( __DIR__ ) . '/html';
+	$candidate_work   = dirname( __DIR__ ) . '/work/vantix-wp';
+	$wp_root          = is_file( $candidate_parent . '/wp-load.php' ) ? $candidate_parent : $candidate_work;
+}
+if ( isset( $argv[2] ) && '' !== $argv[2] && ! getenv( 'VANTIX_DATA_DIR' ) ) {
+	putenv( 'VANTIX_DATA_DIR=' . $argv[2] );
+}
+
+if ( ! is_file( $wp_root . '/wp-load.php' ) ) {
+	fwrite( STDERR, "Could not locate WordPress root.\n" );
+	exit( 1 );
+}
+
+$_SERVER['HTTP_HOST']      = $_SERVER['HTTP_HOST'] ?? '127.0.0.1';
+$_SERVER['REQUEST_URI']    = $_SERVER['REQUEST_URI'] ?? '/';
+$_SERVER['SERVER_NAME']    = $_SERVER['SERVER_NAME'] ?? '127.0.0.1';
+$_SERVER['REQUEST_METHOD'] = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+
+// Suppress outbound email notifications during unattended container bootstrap.
+if ( ! function_exists( 'wp_new_blog_notification' ) ) {
+	function wp_new_blog_notification( $blog_title, $blog_url, $user_id, $password ) {}
+}
+
+require_once $wp_root . '/wp-load.php';
+
+if ( 'sqlite' !== ( defined( 'DB_ENGINE' ) ? DB_ENGINE : 'mysql' ) ) {
+	exit( 0 );
+}
+
+$data_dir = dirname( DB_PATH );
+if ( ! is_dir( $data_dir ) ) {
+	@mkdir( $data_dir, 0775, true );
+}
+if ( ! is_file( $data_dir . '/.htaccess' ) ) {
+	@file_put_contents( $data_dir . '/.htaccess', "DENY FROM ALL\n" );
+}
+if ( ! is_file( $data_dir . '/index.php' ) ) {
+	@file_put_contents( $data_dir . '/index.php', "<?php // Silence is golden.\n" );
+}
+
+global $wpdb, $table_prefix;
+
+$already_installed = false;
+if ( is_file( DB_PATH ) && filesize( DB_PATH ) > 0 && class_exists( 'PDO' ) ) {
+	try {
+		$pdo = new PDO( 'sqlite:' . DB_PATH );
+		$tbl = $pdo->query( "SELECT name FROM sqlite_master WHERE type='table' AND name=" . $pdo->quote( $table_prefix . 'options' ) );
+		if ( $tbl && false !== $tbl->fetchColumn() ) {
+			$already_installed = true;
+		}
+		$pdo = null;
+	} catch ( Throwable $e ) {
+		$already_installed = false;
+	}
+}
+
+if ( ! $already_installed ) {
+	require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+
+	$admin_user  = getenv( 'WP_ADMIN_USER' ) ?: 'vantix_admin';
+	$admin_email = getenv( 'WP_ADMIN_EMAIL' ) ?: 'admin@vantixmachinery.local';
+	$admin_pass  = getenv( 'WP_ADMIN_PASSWORD' ) ?: wp_generate_password( 24, true, true );
+
+	wp_install(
+		'VANTIX MACHINERY',
+		$admin_user,
+		$admin_email,
+		true,
+		'',
+		$admin_pass
+	);
+
+	update_option( 'blogdescription', 'Pharmaceutical & industrial supply' );
+}
+
+if ( get_option( 'stylesheet' ) !== 'vantix-machinery' ) {
+	switch_theme( 'vantix-machinery' );
+}
+
+$active_plugins = get_option( 'active_plugins', array() );
+if ( ! is_array( $active_plugins ) ) {
+	$active_plugins = array();
+}
+if ( ! in_array( 'sqlite-database-integration/load.php', $active_plugins, true ) && is_file( WP_PLUGIN_DIR . '/sqlite-database-integration/load.php' ) ) {
+	$active_plugins[] = 'sqlite-database-integration/load.php';
+	update_option( 'active_plugins', $active_plugins );
+}
+
+exit( 0 );

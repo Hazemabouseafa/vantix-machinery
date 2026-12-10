@@ -12,6 +12,32 @@ Custom WordPress theme, installable theme package, static preview, and local SQL
 - `work/vantix-preview/` — Static HTML/CSS/SVG/JS preview (`work/make-vantix-preview.ps1` builds `index.html` from the theme templates).
 - `work/sqlite-plugin/` — Extracted copy of the WordPress SQLite Database Integration plugin.
 - `work/download-local-assets.js` — Helper script to download upstream WordPress/plugin/reference archives into `work/downloads/` (ignored by Git).
+- `Dockerfile`, `nixpacks.toml`, `nginx.template.conf`, `composer.json`, `deploy/` — Container and Coolify deployment setup (Apache/PHP 8.3 and Nixpacks PHP-FPM/Nginx) with automatic secret-free WordPress + SQLite runtime bootstrap.
+
+## Deploying on Coolify
+
+The repository is pre-configured to deploy **VANTIX Machinery (WordPress)** cleanly from the repository root (`/`) using either **Dockerfile** (recommended) or **Nixpacks** — **do not** use the `Static` build pack for WordPress.
+
+### Recommended Settings in Coolify
+
+- **Build Pack:** `Dockerfile` (recommended) or `Nixpacks`
+- **Base Directory:** `/`
+- **Ports Exposes:** `80` (for `Dockerfile`; Nixpacks binds `${PORT}` automatically)
+- If you previously deployed an earlier commit and Coolify says `Build step skipped`, click **Redeploy** (or **Redeploy without cache** after changing Build Pack settings).
+
+### What Happens Automatically at Runtime
+
+- `deploy/wp-config.container.php` provides a secret-free container configuration:
+  - Generates unique WordPress cryptographic salts on first boot inside `vantix-wp-data/.wp-salts.php` (outside Git).
+  - Handles Coolify reverse-proxy `X-Forwarded-Proto: https` and `Host` headers dynamically (or uses `WP_HOME` / `WP_SITEURL` if set).
+  - Sets `WP_DEFAULT_THEME` to `vantix-machinery` and runs SQLite by default (`work/vantix-wp-data/vantix.sqlite`).
+- `deploy/bootstrap-wp.php` initializes the SQLite WordPress database on first boot if empty, activates `vantix-machinery` and `sqlite-database-integration/load.php`, and generates a random runtime admin password unless `WP_ADMIN_PASSWORD` is provided.
+
+### Optional Environment Variables & Persistent Storage
+
+- **Persistent Storage (for `Dockerfile`):** Mount volumes at `/var/www/vantix-wp-data` (SQLite database & runtime salts) and `/var/www/html/wp-content/uploads` (media uploads) so data survives redeploys.
+- **Optional Admin Variables:** `WP_ADMIN_USER`, `WP_ADMIN_EMAIL`, `WP_ADMIN_PASSWORD`, `WP_HOME`, `WP_SITEURL`.
+- **Optional External MySQL/MariaDB:** Set `DB_ENGINE=mysql`, `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`.
 
 ## Local WordPress Setup (SQLite)
 

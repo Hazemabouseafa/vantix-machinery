@@ -1,0 +1,3 @@
+username=vantix-admin
+password=Vx!858819b9f30a488aa69#
+login=http://127.0.0.1:8765/wp-login.php

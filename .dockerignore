@@ -1,10 +1,9 @@
 .git
-.gitignore
 work/downloads
-work/vantix-admin-local.txt
-work/vantix-wp/wp-config.php
-work/vantix-wp-data/*.sqlite*
 work/node-probe.txt
+work/vantix-wp-data/.wp-salts.php
+work/vantix-wp-data/.wp-admin-sync
+work/vantix-wp-data/.bootstrap.lock
 *.log
 *.tmp
 .DS_Store

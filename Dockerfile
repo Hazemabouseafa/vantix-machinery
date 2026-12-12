@@ -28,7 +28,7 @@ COPY work/vantix-wp/ /var/www/html/
 COPY work/vantix-wp-data/ /var/www/vantix-wp-data/
 COPY deploy/ /var/www/deploy/
 
-RUN rm -f /var/www/html/wp-config.php /var/www/vantix-wp-data/*.sqlite* \
+RUN cp /var/www/deploy/wp-config.container.php /var/www/html/wp-config.php \
     && mkdir -p /var/www/vantix-wp-data /var/www/html/wp-content/uploads \
     && chown -R www-data:www-data /var/www/html /var/www/vantix-wp-data \
     && chmod +x /var/www/deploy/wp-entrypoint.sh

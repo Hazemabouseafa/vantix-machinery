@@ -1,34 +1,5 @@
-# WordPress local configuration (contains database credentials and auth salts)
-work/vantix-wp/wp-config.php
-wp-config.php
-
-# Environment variables, credentials, and private keys
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-*.p12
-*.pfx
-work/vantix-admin-local.txt
-*credentials*.txt
-*credentials*.json
-*secret*.txt
-*secret*.json
-*password*.txt
-
-# Local SQLite database runtime files (contain local user hashes and runtime state)
-work/vantix-wp-data/*.sqlite
-work/vantix-wp-data/*.sqlite3
-work/vantix-wp-data/*.db
-work/vantix-wp-data/*.sqlite-wal
-work/vantix-wp-data/*.sqlite-shm
-work/vantix-wp-data/*.sqlite-journal
-*.sqlite
-*.sqlite3
-*.sqlite-wal
-*.sqlite-shm
-*.sqlite-journal
+# Per owner request, WordPress config, the local SQLite database and the local admin file ARE tracked.
+# Only noise is ignored below.
 
 # Logs and temporary runtime files
 *.log
@@ -38,14 +9,24 @@ work/vantix-wp-data/*.sqlite-journal
 *.swp
 *~
 work/node-probe.txt
-work/vantix-wp/wp-content/debug.log
+
+# SQLite runtime side files
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+
+# Runtime-generated files created by the container (not source)
+work/vantix-wp-data/.wp-salts.php
+work/vantix-wp-data/.wp-admin-sync
+work/vantix-wp-data/.bootstrap.lock
+work/vantix-wp-data/ADMIN-INITIAL-LOGIN.txt
 
 # WordPress runtime cache and upgrade temp directories
 work/vantix-wp/wp-content/cache/
 work/vantix-wp/wp-content/wflogs/
 work/vantix-wp/wp-content/upgrade/
 
-# Downloaded upstream archives and skill tree caches (reproducible via work/download-local-assets.js)
+# Downloaded upstream archives (reproducible via work/download-local-assets.js)
 work/downloads/
 
 # OS and editor metadata

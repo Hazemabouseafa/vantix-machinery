@@ -18,6 +18,35 @@
     });
   }
 
+  // Hero word rotation: independent of GSAP/Lenis so it never stops (CDN failure, reduced motion, busy main thread).
+  (function () {
+    var word = document.querySelector('.hero-rotating-word');
+    if (!word) return;
+    var words = ['growing.', 'flowing.', 'thriving.', 'moving.'];
+    var index = words.indexOf(word.textContent.trim());
+    if (index < 0) index = words.length - 1;
+    var canAnimate = typeof word.animate === 'function' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function showNext() {
+      index = (index + 1) % words.length;
+      var next = words[index];
+      if (!canAnimate) { word.textContent = next; return; }
+      var out = word.animate(
+        [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-120%)', opacity: 0 }],
+        { duration: 260, easing: 'ease-in', fill: 'forwards' }
+      );
+      setTimeout(function () {
+        out.cancel();
+        word.textContent = next;
+        word.animate(
+          [{ transform: 'translateY(120%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }],
+          { duration: 340, easing: 'cubic-bezier(.2,.75,.25,1)' }
+        );
+      }, 270);
+    }
+    setInterval(showNext, 2000);
+  }());
+
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canAnimate = !reduced && window.gsap;
   if (canAnimate) {
@@ -38,22 +67,6 @@
     heroEntrance.fromTo('.hero-intro', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.52 }, '-=0.43');
     heroEntrance.fromTo('.hero-actions', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, '-=0.32');
     heroEntrance.fromTo('.hero-meta', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, '-=0.26');
-    var heroWord = document.querySelector('.hero-rotating-word');
-    if (heroWord) {
-      var rotatingWords = ['growing.', 'flowing.', 'thriving.', 'moving.'];
-      var rotatingWordIndex = 0;
-      var wordRotation = gsap.timeline({ repeat: -1, delay: 2.4 });
-      wordRotation.to({}, { duration: 2.1 });
-      rotatingWords.forEach(function (word) {
-        wordRotation.to(heroWord, { yPercent: -120, opacity: 0, duration: 0.3, ease: 'power2.in' });
-        wordRotation.call(function () {
-          heroWord.textContent = rotatingWords[rotatingWordIndex];
-          rotatingWordIndex = (rotatingWordIndex + 1) % rotatingWords.length;
-        });
-        wordRotation.fromTo(heroWord, { yPercent: 120, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.36, ease: 'power3.out' });
-        wordRotation.to({}, { duration: 1.65 });
-      });
-    }
     gsap.fromTo('.hero-visual', { x: 28, opacity: 0 }, { x: 0, opacity: 1, duration: 1.05, ease: 'power2.out', delay: 0.28 });
     if (window.ScrollTrigger) {
       gsap.to('.hero-schematic', { scale: 1.025, y: -12, ease: 'none', scrollTrigger: { trigger: '.site-hero', start: 'top top', end: 'bottom top', scrub: 0.8 } });

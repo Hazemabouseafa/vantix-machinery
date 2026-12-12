@@ -93,6 +93,31 @@ if ( ! $already_installed ) {
 	);
 
 	update_option( 'blogdescription', 'Your partner in industrial solutions' );
+} else {
+	$env_admin_pass = getenv( 'WP_ADMIN_PASSWORD' );
+	if ( false !== $env_admin_pass && '' !== $env_admin_pass ) {
+		$admin_user  = getenv( 'WP_ADMIN_USER' ) ?: 'vantix_admin';
+		$admin_email = getenv( 'WP_ADMIN_EMAIL' ) ?: 'admin@vantixmachinery.local';
+		$existing    = get_user_by( 'login', $admin_user );
+		if ( $existing ) {
+			wp_set_password( $env_admin_pass, $existing->ID );
+			$existing->set_role( 'administrator' );
+			if ( $existing->user_email !== $admin_email && ! email_exists( $admin_email ) ) {
+				wp_update_user(
+					array(
+						'ID'         => $existing->ID,
+						'user_email' => $admin_email,
+					)
+				);
+			}
+		} else {
+			$new_id = wp_create_user( $admin_user, $env_admin_pass, $admin_email );
+			if ( ! is_wp_error( $new_id ) ) {
+				$new_user = new WP_User( $new_id );
+				$new_user->set_role( 'administrator' );
+			}
+		}
+	}
 }
 
 if ( get_option( 'stylesheet' ) !== 'vantix-machinery' ) {

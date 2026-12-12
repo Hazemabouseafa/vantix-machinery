@@ -130,11 +130,19 @@ if (
 		}
 	};
 
-	if ( ! $vantix_has_options( DB_PATH, $table_prefix ) ) {
+	$vantix_env_pass  = getenv( 'WP_ADMIN_PASSWORD' );
+	$vantix_sync_file = $vantix_data_dir . '/.wp-admin-sync';
+	$vantix_sync_hash = ( false !== $vantix_env_pass && '' !== $vantix_env_pass )
+		? hash( 'sha256', ( getenv( 'WP_ADMIN_USER' ) ?: 'vantix_admin' ) . '|' . ( getenv( 'WP_ADMIN_EMAIL' ) ?: 'admin@vantixmachinery.local' ) . '|' . $vantix_env_pass )
+		: '';
+	$vantix_needs_sync = ( '' !== $vantix_sync_hash ) && ( ! is_file( $vantix_sync_file ) || trim( (string) @file_get_contents( $vantix_sync_file ) ) !== $vantix_sync_hash );
+
+	if ( ! $vantix_has_options( DB_PATH, $table_prefix ) || $vantix_needs_sync ) {
 		$vantix_lock = @fopen( $vantix_data_dir . '/.bootstrap.lock', 'c+' );
 		if ( $vantix_lock ) {
 			@flock( $vantix_lock, LOCK_EX );
-			if ( ! $vantix_has_options( DB_PATH, $table_prefix ) ) {
+			$vantix_still_needs_sync = ( '' !== $vantix_sync_hash ) && ( ! is_file( $vantix_sync_file ) || trim( (string) @file_get_contents( $vantix_sync_file ) ) !== $vantix_sync_hash );
+			if ( ! $vantix_has_options( DB_PATH, $table_prefix ) || $vantix_still_needs_sync ) {
 				$php_bin_name   = ( PHP_OS_FAMILY === 'Windows' ) ? 'php.exe' : 'php';
 				$candidates     = array(
 					dirname( PHP_BINARY ) . DIRECTORY_SEPARATOR . $php_bin_name,
@@ -158,7 +166,11 @@ if (
 						. ' ' . escapeshellarg( $vantix_deploy_dir . DIRECTORY_SEPARATOR . 'bootstrap-wp.php' )
 						. ' ' . escapeshellarg( __DIR__ )
 						. ' ' . escapeshellarg( $vantix_data_dir );
-					@exec( $vantix_cmd );
+					$vantix_rc  = 1;
+					@exec( $vantix_cmd, $vantix_unused, $vantix_rc );
+					if ( 0 === $vantix_rc && '' !== $vantix_sync_hash ) {
+						@file_put_contents( $vantix_sync_file, $vantix_sync_hash, LOCK_EX );
+					}
 				}
 			}
 			@flock( $vantix_lock, LOCK_UN );

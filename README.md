@@ -36,8 +36,8 @@ The repository is pre-configured to deploy **VANTIX Machinery (WordPress)** clea
 ### Optional Environment Variables & Persistent Storage
 
 - **Persistent Storage (for `Dockerfile`):** Mount volumes at `/var/www/vantix-wp-data` (SQLite database & runtime salts) and `/var/www/html/wp-content/uploads` (media uploads) so data survives redeploys.
-- **Optional Admin Variables:** `WP_ADMIN_USER`, `WP_ADMIN_EMAIL`, `WP_ADMIN_PASSWORD`, `WP_HOME`, `WP_SITEURL`.
-- **Optional External MySQL/MariaDB:** Set `DB_ENGINE=mysql`, `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`.
+- **Dashboard Login Variables (`/wp-admin`):** Set `WP_ADMIN_USER`, `WP_ADMIN_EMAIL`, and `WP_ADMIN_PASSWORD` in Coolify Environment Variables and redeploy. Even on an existing database volume, setting `WP_ADMIN_PASSWORD` creates or updates that administrator account at startup so you can sign in immediately at `/wp-admin/`.
+- **Optional URL & Database Variables:** `WP_HOME`, `WP_SITEURL`, or `DB_ENGINE=mysql`, `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` for external MySQL/MariaDB.
 
 ## Local WordPress Setup (SQLite)
 

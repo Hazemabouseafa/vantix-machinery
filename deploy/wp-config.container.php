@@ -153,6 +153,7 @@ if (
 					$vantix_php_cli = trim( strtok( $probe_out, "\r\n" ) ?: '' );
 				}
 				if ( '' !== $vantix_php_cli ) {
+					@set_time_limit( 120 );
 					$vantix_cmd = escapeshellarg( $vantix_php_cli )
 						. ' ' . escapeshellarg( $vantix_deploy_dir . DIRECTORY_SEPARATOR . 'bootstrap-wp.php' )
 						. ' ' . escapeshellarg( __DIR__ )

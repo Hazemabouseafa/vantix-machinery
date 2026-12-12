@@ -3,7 +3,7 @@ Theme Name: VANTIX Machinery
 Theme URI: https://vantixmachinery.com
 Author: VANTIX Machinery
 Description: A bespoke industrial supply theme with restrained motion and an editorial visual system.
-Version: 1.4.2
+Version: 1.4.3
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -117,8 +117,10 @@ html.method-scroll-motion .method-progress-fill{transform:scaleX(0)}
 @media(max-width:700px){.site-hero .hero-inner{width:min(calc(100% - 36px),var(--container))}.method-top .section-title{font-size:clamp(2.5rem,10.5vw,3.9rem)}}
 @media(max-width:700px){.site-hero .display{font-size:clamp(2.5rem,12vw,4.5rem)}}
 .hero-title-line{display:block;overflow:hidden;padding-block:.055em;margin-block:-.055em}
+.hero-title-line.hero-title-accent{padding-bottom:.17em;margin-bottom:-.17em}
 .hero-title-line>span{display:block;color:#fff}
 .hero-title .hero-title-accent>span{color:var(--orange)}
+.hero-rotating-word{will-change:transform}
 .scroll-type .scroll-word{display:inline;color:inherit}
 .scroll-heading-word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-block:.08em;margin-block:-.08em}
 .scroll-heading-word-inner{display:inline-block;will-change:transform}

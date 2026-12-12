@@ -5,7 +5,7 @@
 	<div class="container hero-inner">
 		<div class="hero-copy">
 			<p class="hero-location reveal">Pharmaceutical &amp; industrial supply <span>·</span> Egypt</p>
-			<h1 class="display hero-title" id="hero-heading"><span class="hero-title-line"><span>Keep your</span></span><span class="hero-title-line"><span>production</span></span><span class="hero-title-line hero-title-accent"><span>moving.</span></span></h1>
+			<h1 class="display hero-title" id="hero-heading" aria-label="Keep your production moving."><span class="hero-title-line" aria-hidden="true"><span>Keep your</span></span><span class="hero-title-line" aria-hidden="true"><span>production</span></span><span class="hero-title-line hero-title-accent" aria-hidden="true"><span class="hero-rotating-word">moving.</span></span></h1>
 			<p class="hero-intro reveal">Machinery, equipment and essential supplies—sourced around the realities of your operation.</p>
 			<div class="hero-actions reveal"><a class="button" href="#contact">Discuss a requirement</a><a class="text-link" href="#solutions">Explore our scope</a></div>
 			<div class="hero-meta reveal"><span>Focused supply partner</span><strong>For manufacturing</strong></div>

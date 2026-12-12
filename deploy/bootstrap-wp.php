@@ -13,6 +13,10 @@ if ( PHP_SAPI !== 'cli' ) {
 
 define( 'VANTIX_BOOTSTRAPPING', true );
 define( 'WP_INSTALLING', true );
+if ( ! defined( 'WP_HTTP_BLOCK_EXTERNAL' ) ) {
+	define( 'WP_HTTP_BLOCK_EXTERNAL', true );
+}
+@set_time_limit( 120 );
 
 $wp_root = ( isset( $argv[1] ) && '' !== $argv[1] ) ? $argv[1] : getenv( 'VANTIX_WP_ROOT' );
 if ( ! $wp_root || ! is_dir( $wp_root ) ) {
@@ -88,7 +92,7 @@ if ( ! $already_installed ) {
 		$admin_pass
 	);
 
-	update_option( 'blogdescription', 'Pharmaceutical & industrial supply' );
+	update_option( 'blogdescription', 'Your partner in industrial solutions' );
 }
 
 if ( get_option( 'stylesheet' ) !== 'vantix-machinery' ) {

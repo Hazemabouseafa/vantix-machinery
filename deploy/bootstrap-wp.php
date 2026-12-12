@@ -81,7 +81,8 @@ if ( ! $already_installed ) {
 
 	$admin_user  = getenv( 'WP_ADMIN_USER' ) ?: 'vantix_admin';
 	$admin_email = getenv( 'WP_ADMIN_EMAIL' ) ?: 'admin@vantixmachinery.local';
-	$admin_pass  = getenv( 'WP_ADMIN_PASSWORD' ) ?: wp_generate_password( 24, true, true );
+	$password_from_env = ( false !== getenv( 'WP_ADMIN_PASSWORD' ) && '' !== getenv( 'WP_ADMIN_PASSWORD' ) );
+	$admin_pass        = $password_from_env ? getenv( 'WP_ADMIN_PASSWORD' ) : wp_generate_password( 24, false );
 
 	wp_install(
 		'VANTIX MACHINERY',
@@ -93,6 +94,15 @@ if ( ! $already_installed ) {
 	);
 
 	update_option( 'blogdescription', 'Your partner in industrial solutions' );
+
+	if ( ! $password_from_env ) {
+		// No WP_ADMIN_PASSWORD supplied: make the generated login retrievable (container logs + private file outside the web root).
+		$cred_file = $data_dir . '/ADMIN-INITIAL-LOGIN.txt';
+		$cred_text = "VANTIX WordPress initial admin login\nUser: {$admin_user}\nPassword: {$admin_pass}\nLogin URL: /wp-admin/\nChange it after signing in, or set WP_ADMIN_PASSWORD in the environment.\n";
+		@file_put_contents( $cred_file, $cred_text, LOCK_EX );
+		@chmod( $cred_file, 0600 );
+		fwrite( STDOUT, "\n=== VANTIX initial admin login (generated) ===\nUser: {$admin_user}\nPassword: {$admin_pass}\n==============================================\n" );
+	}
 } else {
 	$env_admin_pass = getenv( 'WP_ADMIN_PASSWORD' );
 	if ( false !== $env_admin_pass && '' !== $env_admin_pass ) {

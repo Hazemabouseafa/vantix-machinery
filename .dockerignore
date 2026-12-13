@@ -1,0 +1,12 @@
+.git
+.gitignore
+.impeccable/review
+wp-content/database/.wp-salts.php
+wp-content/database/*.shm
+wp-content/database/*.wal
+wp-content/uploads/vantix-assets/extracted
+wp-content/uploads/vantix-assets/stills
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

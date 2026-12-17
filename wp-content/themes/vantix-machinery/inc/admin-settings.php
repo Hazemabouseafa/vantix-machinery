@@ -121,9 +121,6 @@ function vx_sanitize_settings($in) {
     }
     $raw_email = isset($in['contact_email']) ? preg_replace('/^mailto:\s*/i', '', trim((string) $in['contact_email'])) : '';
     $out['contact_email'] = $raw_email !== '' ? sanitize_email($raw_email) : 'sales@vantixmachinery.com';
-    foreach (['linkedin_url', 'youtube_url'] as $u) {
-        $out[$u] = isset($in[$u]) ? esc_url_raw($in[$u]) : '';
-    }
     foreach (['logo_header_id', 'logo_footer_id'] as $id) {
         $out[$id] = isset($in[$id]) ? absint($in[$id]) : 0;
     }
@@ -203,8 +200,6 @@ function vx_render_settings_page() {
                     <div class="vx-fld"><label>Address (English)</label><input type="text" name="vantix_settings[address]" value="<?php echo esc_attr($o['address'] ?? 'Industrial Zone, Cairo, Egypt'); ?>"></div>
                     <div class="vx-fld"><label>العنوان (Arabic)</label><input type="text" dir="rtl" name="vantix_settings[address_ar]" value="<?php echo esc_attr($o['address_ar'] ?? 'المنطقة الصناعية، القاهرة، مصر'); ?>"></div>
                     <div class="vx-fld"><label>WhatsApp Number (digits with country code)</label><input type="text" name="vantix_settings[whatsapp]" value="<?php echo esc_attr($o['whatsapp'] ?? '201001234567'); ?>"></div>
-                    <div class="vx-fld"><label>LinkedIn URL</label><input type="url" name="vantix_settings[linkedin_url]" value="<?php echo esc_attr($o['linkedin_url'] ?? 'https://www.linkedin.com'); ?>"></div>
-                    <div class="vx-fld"><label>YouTube URL</label><input type="url" name="vantix_settings[youtube_url]" value="<?php echo esc_attr($o['youtube_url'] ?? 'https://www.youtube.com'); ?>"></div>
                 </div>
             </div>
 

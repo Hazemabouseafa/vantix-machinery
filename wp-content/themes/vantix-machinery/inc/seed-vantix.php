@@ -165,8 +165,6 @@ function vx_run_full_seed() {
             'newsletter_sub_ar'  => 'تابع أحدث أخبار الماكينات والحلول الدوائية لدينا.',
             'copyright'          => '© 2026 VANTIX MACHINERY. All Rights Reserved.',
             'copyright_ar'       => '© 2026 فانتيكس للماكينات. جميع الحقوق محفوظة.',
-            'linkedin_url'       => 'https://www.linkedin.com',
-            'youtube_url'        => 'https://www.youtube.com',
         ]);
     }
 

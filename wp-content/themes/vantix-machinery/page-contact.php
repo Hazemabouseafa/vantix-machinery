@@ -17,8 +17,6 @@ $submit_lbl = vx_meta($pid, '_vx_cta_btn', vx_t('Send Message', 'إرسال ال
 $email   = vx_clean_email(vx_opt('contact_email', 'sales@vantixmachinery.com'));
 $phone   = vx_opt('contact_phone', '+20 100 123 4567');
 $address = vx_opt('address', vx_t('Industrial Zone, Cairo, Egypt', 'المنطقة الصناعية، القاهرة، مصر'));
-$linkedin = vx_opt('linkedin_url', 'https://www.linkedin.com');
-$youtube  = vx_opt('youtube_url', 'https://www.youtube.com');
 $prefill_machine = isset($_GET['machine']) ? sanitize_text_field(wp_unslash($_GET['machine'])) : '';
 
 vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
@@ -55,11 +53,6 @@ vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
                     <!--/email_off-->
                 </li>
             </ul>
-
-            <div class="vx-contact-social">
-                <?php if ($linkedin) : ?><a href="<?php echo esc_url($linkedin); ?>" target="_blank" rel="noopener" aria-label="LinkedIn"><?php echo vantix_icon('linkedin', 'vx-ico'); ?></a><?php endif; ?>
-                <?php if ($youtube) : ?><a href="<?php echo esc_url($youtube); ?>" target="_blank" rel="noopener" aria-label="YouTube"><?php echo vantix_icon('youtube', 'vx-ico'); ?></a><?php endif; ?>
-            </div>
         </div>
 
         <div class="vx-contact-card" data-reveal="block">

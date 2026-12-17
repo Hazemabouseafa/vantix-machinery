@@ -3,8 +3,6 @@ if (!defined('ABSPATH')) exit;
 $email    = vx_clean_email(vx_opt('contact_email', 'sales@vantixmachinery.com'));
 $phone    = vx_opt('contact_phone', '+20 100 123 4567');
 $address  = vx_opt('address', vx_t('Industrial Zone, Cairo, Egypt', 'المنطقة الصناعية، القاهرة، مصر'));
-$linkedin = vx_opt('linkedin_url', 'https://www.linkedin.com');
-$youtube  = vx_opt('youtube_url', 'https://www.youtube.com');
 $wa       = vx_opt('whatsapp', '201001234567');
 ?>
 </main>
@@ -86,12 +84,6 @@ $wa       = vx_opt('whatsapp', '201001234567');
         <div class="vx-container vx-footer-bottom-inner">
             <p><?php echo esc_html(vx_opt('copyright', vx_t('© 2026 VANTIX MACHINERY. All Rights Reserved.', '© 2026 فانتيكس للماكينات. جميع الحقوق محفوظة.'))); ?></p>
             <div class="vx-social-row">
-                <?php if ($linkedin) : ?>
-                    <a href="<?php echo esc_url($linkedin); ?>" target="_blank" rel="noopener" aria-label="LinkedIn"><?php echo vantix_icon('linkedin', 'vx-ico vx-ico-sm'); ?></a>
-                <?php endif; ?>
-                <?php if ($youtube) : ?>
-                    <a href="<?php echo esc_url($youtube); ?>" target="_blank" rel="noopener" aria-label="YouTube"><?php echo vantix_icon('youtube', 'vx-ico vx-ico-sm'); ?></a>
-                <?php endif; ?>
                 <?php
                 $wa_digits = $wa ? preg_replace('/\D+/', '', (string) $wa) : '';
                 if ($wa_digits !== '') :

@@ -162,7 +162,7 @@ add_action('welcome_panel', function () {
             <?php
             $global_cards = [
                 ['Logo & Brand Colors', 'تغيير الشعار والألوان', 'Header/footer custom logos, Navy, Orange & background colors', 'dashicons-art', admin_url('admin.php?page=vantix-settings#tab-brand'), 'Edit Logo & Colors'],
-                ['Contact Info & Social', 'بيانات التواصل والسوشيال', 'Email, phone, WhatsApp, Cairo address (EN/AR), LinkedIn & YouTube', 'dashicons-phone', admin_url('admin.php?page=vantix-settings#tab-contact'), 'Edit Contact Info'],
+                ['Contact Info & WhatsApp', 'بيانات التواصل والواتساب', 'Email, phone, WhatsApp & Cairo address (EN/AR)', 'dashicons-phone', admin_url('admin.php?page=vantix-settings#tab-contact'), 'Edit Contact Info'],
                 ['Header, Footer & Copy', 'النصوص الثابتة والفوتر', 'Topbar tagline, Quote CTA button, Newsletter, Footer links & copyright', 'dashicons-text-page', admin_url('admin.php?page=vantix-settings#tab-copy'), 'Edit Global Texts'],
                 ['Navigation Menus', 'تعديل القوائم والروابط', 'Add, rename, or reorder links in Primary EN & Primary AR menus', 'dashicons-menu', admin_url('nav-menus.php'), 'Manage Menus'],
             ];

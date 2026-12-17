@@ -12,6 +12,8 @@ $hero_img   = vx_meta($pid, '_vx_hero_img', vx_asset_url('images/hero-pharma.jpg
 $cta_title  = vx_meta($pid, '_vx_cta_title', vx_t('Need a Customized Solution?', 'هل تحتاج إلى حل مخصص لخط إنتاجك؟'));
 $cta_sub    = vx_meta($pid, '_vx_cta_sub', vx_t('Our team is ready to source and configure the ideal machinery for your facility.', 'فريقنا جاهز لتوريد وتجهيز الماكينات الأنسب لمصنعك.'));
 $cta_btn    = vx_meta($pid, '_vx_cta_btn', vx_t('Contact Us', 'تواصل معنا'));
+$all_lbl    = vx_meta($pid, '_vx_sec1_btn', vx_t('All Machinery', 'جميع الماكينات'));
+$search_ph  = vx_meta($pid, '_vx_sec1_kicker', vx_t('Search model, category, or supplier...', 'ابحث بالموديل أو الفئة أو المورد...'));
 
 $active_cat = isset($_GET['cat']) ? sanitize_text_field($_GET['cat']) : 'all';
 
@@ -23,7 +25,7 @@ vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
         <div class="vx-filter-bar" role="region" aria-label="<?php echo esc_attr(vx_t('Filter products', 'تصفية المنتجات')); ?>">
             <div class="vx-filter-pills" id="vx-cat-filters">
                 <button type="button" class="vx-filter-pill<?php echo $active_cat === 'all' ? ' is-active' : ''; ?>" data-filter="all">
-                    <?php echo esc_html(vx_t('All Machinery', 'جميع الماكينات')); ?>
+                    <?php echo esc_html($all_lbl); ?>
                 </button>
                 <?php
                 $cats = get_terms(['taxonomy' => 'vantix_category', 'hide_empty' => false, 'lang' => vx_lang()]);
@@ -39,7 +41,7 @@ vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
             <div class="vx-filter-search">
                 <label class="vx-visually-hidden" for="vx-prod-search"><?php echo esc_html(vx_t('Search machinery', 'ابحث في الماكينات')); ?></label>
                 <?php echo vantix_icon('search', 'vx-ico vx-ico-sm'); ?>
-                <input type="search" id="vx-prod-search" placeholder="<?php echo esc_attr(vx_t('Search model, category, or supplier...', 'ابحث بالموديل أو الفئة أو المورد...')); ?>">
+                <input type="search" id="vx-prod-search" placeholder="<?php echo esc_attr($search_ph); ?>">
             </div>
         </div>
 

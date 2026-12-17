@@ -12,15 +12,44 @@ $hero_img   = vx_meta($pid, '_vx_hero_img', vx_asset_url('images/hero-pharma.jpg
 $s1_kicker  = vx_meta($pid, '_vx_sec1_kicker', vx_t('OUR STORY', 'قصتنا'));
 $s1_title   = vx_meta($pid, '_vx_sec1_title', vx_t('Dependable Equipment & Industrial Sourcing', 'توريد معدات موثوقة وشراكات صناعية مستدامة'));
 $s1_body    = vx_meta($pid, '_vx_sec1_body', '');
+$s1_btn     = vx_meta($pid, '_vx_sec1_btn', vx_t('Our Mission', 'رسالتنا'));
 $s1_img     = vx_meta($pid, '_vx_sec1_img', vx_asset_url('images/about-facility.jpg'));
 
+$vis_kicker = vx_meta($pid, '_vx_vision_kicker', vx_t('LOOKING AHEAD', 'نظرتنا للمستقبل'));
 $s2_title   = vx_meta($pid, '_vx_sec2_title', vx_t('Our Vision', 'رؤيتنا'));
 $s2_body    = vx_meta($pid, '_vx_sec2_body', '');
 $s2_img     = vx_meta($pid, '_vx_sec2_img', vx_asset_url('images/hero-pharma.jpg'));
 
+$val_kicker = vx_meta($pid, '_vx_values_kicker', vx_t('THE MEANING BEHIND VANTIX', 'معنى اسم VANTIX'));
+$val_title  = vx_meta($pid, '_vx_values_title', vx_t('Our Values', 'قيمنا المؤسسية'));
+
 $cta_sub    = vx_meta($pid, '_vx_cta_sub', vx_t('OUR MISSION', 'رسالتنا'));
+$mis_head   = vx_meta($pid, '_vx_mission_head', vx_t('Customer-Focused Sourcing & Lasting Trust', 'توريد متمركز حول العميل وثقة مستدامة'));
 $cta_title  = vx_meta($pid, '_vx_cta_title', '');
 $cta_btn    = vx_meta($pid, '_vx_cta_btn', vx_t('Explore Our Products', 'استكشف منتجاتنا'));
+$ind_title  = vx_meta($pid, '_vx_ind_title', vx_t('Industries We Serve', 'القطاعات التي نخدمها'));
+
+$about_pillars = vx_lines_pairs(vx_meta($pid, '_vx_about_pillars', ''), [
+    [vx_t('Engineering Excellence', 'التميز الهندسي'), vx_t('High standards in equipment selection, GMP validation, and mechanical reliability.', 'معايير هندسية عالية في اختيار المعدات والتوافق مع اشتراطات GMP.')],
+    [vx_t('Long-Term Partnership', 'شراكة طويلة الأمد'), vx_t('Built on clear communication, integrity, and dependable commercial follow-through.', 'مبنية على التواصل الواضح والالتزام والدعم المستمر بعد التسليم.')],
+    [vx_t('Customer Focus', 'التركيز على العميل'), vx_t('Every supply recommendation starts by understanding your factory line and priorities.', 'كل ترشيح لمعدة أو مورد يبدأ بفهم احتياجات خط إنتاجك وأولوياتك.')],
+]);
+
+$about_values = vx_lines_pairs(vx_meta($pid, '_vx_about_values', ''), [
+    ['V', vx_t('VALUE', 'القيمة'), vx_t('Creating meaningful value through suitable products, practical solutions, and a customer-focused approach.', 'خلق قيمة حقيقية من خلال منتجات مناسبة وحلول عملية تضع العميل أولاً.')],
+    ['A', vx_t('ADVANCED', 'التطور'), vx_t('Encouraging progress, modern thinking, and continuous operational improvement.', 'تشجيع التطور والتفكير الحديث والتحسين المستمر في الأداء.')],
+    ['N', vx_t('NETWORK', 'الشبكة'), vx_t('Building strong business connections with customers, international suppliers, and partners.', 'بناء شبكة علاقات قوية مع العملاء والموردين العالميين والشركاء.')],
+    ['T', vx_t('TECHNOLOGY', 'التكنولوجيا'), vx_t('Recognizing the role of modern automation and PLC technology in improving industrial operations.', 'توظيف الأتمتة والتكنولوجيا الحديثة لرفع كفاءة التشغيل الصناعي.')],
+    ['I', vx_t('INDUSTRIAL', 'الصناعة'), vx_t('Understanding the technical needs and real-world challenges of manufacturing environments.', 'فهم عميق لتحديات ومتطلبات بيئات التصنيع الدوائي والصناعي.')],
+    ['X', vx_t('EXCELLENCE', 'التميز'), vx_t('Striving for high standards in equipment quality, communication, and professional conduct.', 'الالتزام بأعلى معايير الجودة والوضوح والاحترافية في كل تعامل.')],
+]);
+
+$industries = vx_lines_list(vx_meta($pid, '_vx_extra_bullets', ''), [
+    vx_t('Pharmaceutical & Softgel Manufacturing', 'مصانع الأدوية وإنتاج الكبسولات الجيلاتينية'),
+    vx_t('Sterile Isolator & Cleanroom Operations', 'عمليات العزل المعقمة والغرف النظيفة'),
+    vx_t('Industrial Production & Processing Facilities', 'منشآت الإنتاج والتجهيز الصناعي'),
+    vx_t('Manufacturing Plants Requiring Spare Parts & Supplies', 'المصانع التي تتطلب قطع غيار ومستلزمات تشغيل أصلية'),
+]);
 
 vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
 ?>
@@ -35,7 +64,7 @@ vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
             <h2 class="vx-h2"><?php echo esc_html($s1_title); ?></h2>
             <div class="vx-prose"><?php echo wpautop(esc_html($s1_body)); ?></div>
             <a class="vx-btn vx-btn-navy" href="#vx-mission">
-                <span><?php echo esc_html(vx_t('Our Mission', 'رسالتنا')); ?></span>
+                <span><?php echo esc_html($s1_btn); ?></span>
                 <?php echo vantix_icon('chevron-right', 'vx-ico vx-ico-sm'); ?>
             </a>
         </div>
@@ -45,21 +74,15 @@ vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
 <!-- 3 Core Pillars matching Concept -->
 <section class="vx-section vx-surface-band">
     <div class="vx-container vx-pillars-3" data-stagger="cards">
-        <div class="vx-pillar-card">
-            <div class="vx-ico-badge vx-ico-badge-lg"><?php echo vantix_icon('trophy', 'vx-ico vx-ico-xl'); ?></div>
-            <h3><?php echo esc_html(vx_t('Engineering Excellence', 'التميز الهندسي')); ?></h3>
-            <p><?php echo esc_html(vx_t('High standards in equipment selection, GMP validation, and mechanical reliability.', 'معايير هندسية عالية في اختيار المعدات والتوافق مع اشتراطات GMP.')); ?></p>
-        </div>
-        <div class="vx-pillar-card">
-            <div class="vx-ico-badge vx-ico-badge-lg"><?php echo vantix_icon('handshake', 'vx-ico vx-ico-xl'); ?></div>
-            <h3><?php echo esc_html(vx_t('Long-Term Partnership', 'شراكة طويلة الأمد')); ?></h3>
-            <p><?php echo esc_html(vx_t('Built on clear communication, integrity, and dependable commercial follow-through.', 'مبنية على التواصل الواضح والالتزام والدعم المستمر بعد التسليم.')); ?></p>
-        </div>
-        <div class="vx-pillar-card">
-            <div class="vx-ico-badge vx-ico-badge-lg"><?php echo vantix_icon('target', 'vx-ico vx-ico-xl'); ?></div>
-            <h3><?php echo esc_html(vx_t('Customer Focus', 'التركيز على العميل')); ?></h3>
-            <p><?php echo esc_html(vx_t('Every supply recommendation starts by understanding your factory line and priorities.', 'كل ترشيح لمعدة أو مورد يبدأ بفهم احتياجات خط إنتاجك وأولوياتك.')); ?></p>
-        </div>
+        <?php
+        $ap_icons = ['trophy', 'handshake', 'target'];
+        foreach ($about_pillars as $ai => $ap) : ?>
+            <div class="vx-pillar-card">
+                <div class="vx-ico-badge vx-ico-badge-lg"><?php echo vantix_icon($ap_icons[$ai] ?? 'trophy', 'vx-ico vx-ico-xl'); ?></div>
+                <h3><?php echo esc_html($ap[0]); ?></h3>
+                <p><?php echo esc_html($ap[1]); ?></p>
+            </div>
+        <?php endforeach; ?>
     </div>
 </section>
 
@@ -71,7 +94,7 @@ vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
     <div class="vx-vision-slash" aria-hidden="true"></div>
     <div class="vx-container vx-vision-inner" data-reveal="block">
         <div class="vx-vision-copy">
-            <span class="vx-kicker vx-kicker-orange"><?php echo esc_html(vx_t('LOOKING AHEAD', 'نظرتنا للمستقبل')); ?></span>
+            <span class="vx-kicker vx-kicker-orange"><?php echo esc_html($vis_kicker); ?></span>
             <h2 class="vx-h2 vx-text-white"><?php echo esc_html($s2_title); ?></h2>
             <p class="vx-lead vx-text-white-muted"><?php echo esc_html($s2_body); ?></p>
         </div>
@@ -82,25 +105,16 @@ vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
 <section class="vx-section">
     <div class="vx-container">
         <div class="vx-section-head vx-center">
-            <div class="vx-kicker-line"><span><?php echo esc_html(vx_t('THE MEANING BEHIND VANTIX', 'معنى اسم VANTIX')); ?></span></div>
-            <h2 class="vx-h2"><?php echo esc_html(vx_t('Our Values', 'قيمنا المؤسسية')); ?></h2>
+            <div class="vx-kicker-line"><span><?php echo esc_html($val_kicker); ?></span></div>
+            <h2 class="vx-h2"><?php echo esc_html($val_title); ?></h2>
         </div>
 
         <div class="vx-values-grid" data-stagger="cards">
-            <?php
-            $vals = [
-                ['V', vx_t('VALUE', 'القيمة'), vx_t('Creating meaningful value through suitable products, practical solutions, and a customer-focused approach.', 'خلق قيمة حقيقية من خلال منتجات مناسبة وحلول عملية تضع العميل أولاً.')],
-                ['A', vx_t('ADVANCED', 'التطور'), vx_t('Encouraging progress, modern thinking, and continuous operational improvement.', 'تشجيع التطور والتفكير الحديث والتحسين المستمر في الأداء.')],
-                ['N', vx_t('NETWORK', 'الشبكة'), vx_t('Building strong business connections with customers, international suppliers, and partners.', 'بناء شبكة علاقات قوية مع العملاء والموردين العالميين والشركاء.')],
-                ['T', vx_t('TECHNOLOGY', 'التكنولوجيا'), vx_t('Recognizing the role of modern automation and PLC technology in improving industrial operations.', 'توظيف الأتمتة والتكنولوجيا الحديثة لرفع كفاءة التشغيل الصناعي.')],
-                ['I', vx_t('INDUSTRIAL', 'الصناعة'), vx_t('Understanding the technical needs and real-world challenges of manufacturing environments.', 'فهم عميق لتحديات ومتطلبات بيئات التصنيع الدوائي والصناعي.')],
-                ['X', vx_t('EXCELLENCE', 'التميز'), vx_t('Striving for high standards in equipment quality, communication, and professional conduct.', 'الالتزام بأعلى معايير الجودة والوضوح والاحترافية في كل تعامل.')],
-            ];
-            foreach ($vals as [$letter, $word, $desc]) : ?>
+            <?php foreach ($about_values as $val) : ?>
                 <article class="vx-value-card">
-                    <div class="vx-value-letter"><?php echo esc_html($letter); ?></div>
-                    <h3><?php echo esc_html($word); ?></h3>
-                    <p><?php echo esc_html($desc); ?></p>
+                    <div class="vx-value-letter"><?php echo esc_html($val[0]); ?></div>
+                    <h3><?php echo esc_html($val[1]); ?></h3>
+                    <p><?php echo esc_html($val[2]); ?></p>
                 </article>
             <?php endforeach; ?>
         </div>
@@ -112,7 +126,7 @@ vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
     <div class="vx-container vx-mission-grid">
         <div class="vx-mission-box" data-reveal="block">
             <span class="vx-kicker"><?php echo esc_html($cta_sub); ?></span>
-            <h2 class="vx-h2"><?php echo esc_html(vx_t('Customer-Focused Sourcing & Lasting Trust', 'توريد متمركز حول العميل وثقة مستدامة')); ?></h2>
+            <h2 class="vx-h2"><?php echo esc_html($mis_head); ?></h2>
             <p class="vx-lead"><?php echo esc_html($cta_title); ?></p>
             <a class="vx-btn vx-btn-orange" href="<?php echo esc_url(vx_page_url('products')); ?>">
                 <span><?php echo esc_html($cta_btn); ?></span>
@@ -120,12 +134,11 @@ vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
             </a>
         </div>
         <div class="vx-industries-box" data-reveal="block">
-            <h3><?php echo esc_html(vx_t('Industries We Serve', 'القطاعات التي نخدمها')); ?></h3>
+            <h3><?php echo esc_html($ind_title); ?></h3>
             <ul class="vx-check-list">
-                <li><?php echo vantix_icon('check', 'vx-ico vx-ico-orange'); ?><span><?php echo esc_html(vx_t('Pharmaceutical & Softgel Manufacturing', 'مصانع الأدوية وإنتاج الكبسولات الجيلاتينية')); ?></span></li>
-                <li><?php echo vantix_icon('check', 'vx-ico vx-ico-orange'); ?><span><?php echo esc_html(vx_t('Sterile Isolator & Cleanroom Operations', 'عمليات العزل المعقمة والغرف النظيفة')); ?></span></li>
-                <li><?php echo vantix_icon('check', 'vx-ico vx-ico-orange'); ?><span><?php echo esc_html(vx_t('Industrial Production & Processing Facilities', 'منشآت الإنتاج والتجهيز الصناعي')); ?></span></li>
-                <li><?php echo vantix_icon('check', 'vx-ico vx-ico-orange'); ?><span><?php echo esc_html(vx_t('Manufacturing Plants Requiring Spare Parts & Supplies', 'المصانع التي تتطلب قطع غيار ومستلزمات تشغيل أصلية')); ?></span></li>
+                <?php foreach ($industries as $ind_item) : ?>
+                    <li><?php echo vantix_icon('check', 'vx-ico vx-ico-orange'); ?><span><?php echo esc_html($ind_item); ?></span></li>
+                <?php endforeach; ?>
             </ul>
         </div>
     </div>

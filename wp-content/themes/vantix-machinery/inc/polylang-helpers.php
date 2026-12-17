@@ -44,6 +44,43 @@ function vx_meta($post_id, $key, $default = '') {
     return $val;
 }
 
+function vx_lines_list($raw, $defaults = []) {
+    $lines = array_values(array_filter(array_map('trim', explode("\n", (string)$raw)), function ($v) {
+        return $v !== '';
+    }));
+    return !empty($lines) ? $lines : $defaults;
+}
+
+function vx_lines_pairs($raw, $defaults = []) {
+    $lines = vx_lines_list($raw, []);
+    if (empty($lines)) return $defaults;
+    $out = [];
+    foreach ($lines as $i => $line) {
+        $parts = array_map('trim', explode('|', $line, 3));
+        $def = $defaults[$i] ?? ['', '', ''];
+        $out[] = [
+            $parts[0] !== '' ? $parts[0] : ($def[0] ?? ''),
+            isset($parts[1]) && $parts[1] !== '' ? $parts[1] : ($def[1] ?? ''),
+            isset($parts[2]) && $parts[2] !== '' ? $parts[2] : ($def[2] ?? ''),
+        ];
+    }
+    return $out;
+}
+
+// Keep Polylang language URLs synced with current HTTP_HOST (localhost / Coolify)
+add_filter('pll_the_language_link', function ($url) {
+    if (!$url || !defined('WP_HOME')) return $url;
+    $curr = wp_parse_url(WP_HOME);
+    $tgt  = wp_parse_url($url);
+    if (!empty($curr['host']) && !empty($tgt['host']) && ($tgt['host'] !== $curr['host'] || ($tgt['port'] ?? null) !== ($curr['port'] ?? null))) {
+        $scheme = $curr['scheme'] ?? 'http';
+        $port   = !empty($curr['port']) ? ':' . $curr['port'] : '';
+        $path   = ($tgt['path'] ?? '/') . (!empty($tgt['query']) ? '?' . $tgt['query'] : '');
+        return $scheme . '://' . $curr['host'] . $port . $path;
+    }
+    return $url;
+});
+
 function vx_page_url($slug_en) {
     $page = get_page_by_path($slug_en);
     if (!$page && $slug_en === 'home') {

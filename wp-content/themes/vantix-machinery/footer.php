@@ -16,11 +16,11 @@ $wa       = vx_opt('whatsapp', '201001234567');
                 <?php echo vantix_logo_markup('light', 'vx-footer-logo'); ?>
             </a>
             <p class="vx-footer-tagline"><?php echo esc_html(vx_opt('tagline', vx_t('Your Partner in Industrial Solutions', 'شريكك في الحلول الصناعية'))); ?></p>
-            <p class="vx-footer-acro">VALUE &bull; ADVANCED &bull; NETWORK &bull; TECHNOLOGY &bull; INDUSTRIAL &bull; EXCELLENCE</p>
+            <p class="vx-footer-acro"><?php echo esc_html(vx_opt('footer_acro', 'VALUE • ADVANCED • NETWORK • TECHNOLOGY • INDUSTRIAL • EXCELLENCE')); ?></p>
         </div>
 
         <div class="vx-footer-col">
-            <h3><?php echo esc_html(vx_t('Contact Us', 'تواصل معنا')); ?></h3>
+            <h3><?php echo esc_html(vx_opt('footer_contact_title', vx_t('Contact Us', 'تواصل معنا'))); ?></h3>
             <ul class="vx-footer-contact">
                 <li>
                     <?php echo vantix_icon('pin', 'vx-ico vx-ico-orange'); ?>
@@ -38,13 +38,22 @@ $wa       = vx_opt('whatsapp', '201001234567');
         </div>
 
         <div class="vx-footer-col">
-            <h3><?php echo esc_html(vx_t('Quick Links', 'روابط سريعة')); ?></h3>
+            <h3><?php echo esc_html(vx_opt('footer_links_title', vx_t('Quick Links', 'روابط سريعة'))); ?></h3>
             <ul class="vx-footer-links">
-                <li><a href="<?php echo esc_url(vx_page_url('about-us')); ?>"><?php echo vantix_icon('chevron-right', 'vx-ico vx-ico-xs vx-ico-orange'); ?><span><?php echo esc_html(vx_t('About Us', 'من نحن')); ?></span></a></li>
-                <li><a href="<?php echo esc_url(vx_page_url('products')); ?>"><?php echo vantix_icon('chevron-right', 'vx-ico vx-ico-xs vx-ico-orange'); ?><span><?php echo esc_html(vx_t('Products', 'المنتجات')); ?></span></a></li>
-                <li><a href="<?php echo esc_url(vx_page_url('services')); ?>"><?php echo vantix_icon('chevron-right', 'vx-ico vx-ico-xs vx-ico-orange'); ?><span><?php echo esc_html(vx_t('Services', 'الخدمات')); ?></span></a></li>
-                <li><a href="<?php echo esc_url(vx_page_url('spare-parts')); ?>"><?php echo vantix_icon('chevron-right', 'vx-ico vx-ico-xs vx-ico-orange'); ?><span><?php echo esc_html(vx_t('Spare Parts', 'قطع الغيار')); ?></span></a></li>
-                <li><a href="<?php echo esc_url(vx_page_url('contact-us')); ?>"><?php echo vantix_icon('chevron-right', 'vx-ico vx-ico-xs vx-ico-orange'); ?><span><?php echo esc_html(vx_t('Contact Us', 'تواصل معنا')); ?></span></a></li>
+                <?php
+                $f_menu = vx_is_rtl() ? 'Primary AR' : 'Primary EN';
+                $f_items = wp_get_nav_menu_items($f_menu);
+                if (!empty($f_items)) :
+                    foreach ($f_items as $fi) :
+                        if ((int)$fi->menu_item_parent !== 0) continue; ?>
+                        <li><a href="<?php echo esc_url($fi->url); ?>"><?php echo vantix_icon('chevron-right', 'vx-ico vx-ico-xs vx-ico-orange'); ?><span><?php echo esc_html($fi->title); ?></span></a></li>
+                <?php endforeach; else : ?>
+                    <li><a href="<?php echo esc_url(vx_page_url('about-us')); ?>"><?php echo vantix_icon('chevron-right', 'vx-ico vx-ico-xs vx-ico-orange'); ?><span><?php echo esc_html(vx_t('About Us', 'من نحن')); ?></span></a></li>
+                    <li><a href="<?php echo esc_url(vx_page_url('products')); ?>"><?php echo vantix_icon('chevron-right', 'vx-ico vx-ico-xs vx-ico-orange'); ?><span><?php echo esc_html(vx_t('Products', 'المنتجات')); ?></span></a></li>
+                    <li><a href="<?php echo esc_url(vx_page_url('services')); ?>"><?php echo vantix_icon('chevron-right', 'vx-ico vx-ico-xs vx-ico-orange'); ?><span><?php echo esc_html(vx_t('Services', 'الخدمات')); ?></span></a></li>
+                    <li><a href="<?php echo esc_url(vx_page_url('spare-parts')); ?>"><?php echo vantix_icon('chevron-right', 'vx-ico vx-ico-xs vx-ico-orange'); ?><span><?php echo esc_html(vx_t('Spare Parts', 'قطع الغيار')); ?></span></a></li>
+                    <li><a href="<?php echo esc_url(vx_page_url('contact-us')); ?>"><?php echo vantix_icon('chevron-right', 'vx-ico vx-ico-xs vx-ico-orange'); ?><span><?php echo esc_html(vx_t('Contact Us', 'تواصل معنا')); ?></span></a></li>
+                <?php endif; ?>
             </ul>
         </div>
 

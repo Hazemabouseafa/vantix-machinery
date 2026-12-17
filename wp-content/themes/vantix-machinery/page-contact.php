@@ -12,6 +12,7 @@ $hero_img   = vx_meta($pid, '_vx_hero_img', vx_asset_url('images/contact-support
 $s1_title   = vx_meta($pid, '_vx_sec1_title', vx_t('Get in Touch', 'تواصل معنا مباشرة'));
 $s1_body    = vx_meta($pid, '_vx_sec1_body', '');
 $form_title = vx_meta($pid, '_vx_sec2_title', vx_t('Send Us a Message', 'أرسل لنا رسالة'));
+$submit_lbl = vx_meta($pid, '_vx_cta_btn', vx_t('Send Message', 'إرسال الرسالة'));
 
 $email   = vx_opt('contact_email', 'sales@vantixmachinery.com');
 $phone   = vx_opt('contact_phone', '+20 100 123 4567');
@@ -102,7 +103,7 @@ vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
                 </div>
 
                 <button type="submit" class="vx-btn vx-btn-orange vx-btn-full">
-                    <span><?php echo esc_html(vx_t('Send Message', 'إرسال الرسالة')); ?></span>
+                    <span><?php echo esc_html($submit_lbl); ?></span>
                     <?php echo vantix_icon('chevron-right', 'vx-ico vx-ico-sm'); ?>
                 </button>
 

@@ -9,11 +9,13 @@ $hero_title = vx_meta($pid, '_vx_hero_title', vx_t('Spare Parts', 'قطع الغ
 $hero_sub   = vx_meta($pid, '_vx_hero_sub', vx_t('Keep Your Operations Running Smoothly', 'حافظ على استمرارية خطوط الإنتاج بأعلى كفاءة'));
 $hero_img   = vx_meta($pid, '_vx_hero_img', vx_asset_url('images/hero-pharma.jpg'));
 
+$s1_kicker  = vx_meta($pid, '_vx_sec1_kicker', vx_t('GENUINE COMPONENTS', 'مكونات أصلية مضمونة'));
 $s1_title   = vx_meta($pid, '_vx_sec1_title', vx_t('Original Spare Parts', 'قطع غيار أصلية ومعتمدة'));
 $s1_body    = vx_meta($pid, '_vx_sec1_body', '');
 $s1_img     = vx_meta($pid, '_vx_sec1_img', vx_asset_url('images/spare-parts-studio.jpg'));
 $bullets    = array_filter(array_map('trim', explode("\n", vx_meta($pid, '_vx_extra_bullets', ''))));
 $cta_btn    = vx_meta($pid, '_vx_cta_btn', vx_t('Request a Quote', 'اطلب عرض سعر'));
+$s2_title   = vx_meta($pid, '_vx_sec2_title', vx_t('Key Spare Parts & Consumable Categories', 'أبرز فئات قطع الغيار والمستلزمات'));
 
 vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
 ?>
@@ -24,7 +26,7 @@ vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
             <img src="<?php echo esc_url($s1_img); ?>" alt="<?php echo esc_attr($s1_title); ?>" loading="lazy">
         </div>
         <div class="vx-split-copy" data-reveal="block">
-            <span class="vx-kicker"><?php echo esc_html(vx_t('GENUINE COMPONENTS', 'مكونات أصلية مضمونة')); ?></span>
+            <span class="vx-kicker"><?php echo esc_html($s1_kicker); ?></span>
             <h2 class="vx-h2"><?php echo esc_html($s1_title); ?></h2>
             <p class="vx-lead"><?php echo esc_html($s1_body); ?></p>
             <?php if (!empty($bullets)) : ?>
@@ -45,7 +47,7 @@ vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
 <section class="vx-section vx-surface-band">
     <div class="vx-container">
         <div class="vx-section-head vx-center">
-            <h2 class="vx-h2"><?php echo esc_html(vx_t('Key Spare Parts & Consumable Categories', 'أبرز فئات قطع الغيار والمستلزمات')); ?></h2>
+            <h2 class="vx-h2"><?php echo esc_html($s2_title); ?></h2>
         </div>
         <div class="vx-parts-grid-4" data-stagger="cards">
             <?php

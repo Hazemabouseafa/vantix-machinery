@@ -11,6 +11,7 @@ require_once get_template_directory() . '/inc/cpt-taxonomies.php';
 require_once get_template_directory() . '/inc/polylang-helpers.php';
 require_once get_template_directory() . '/inc/forms-handler.php';
 require_once get_template_directory() . '/inc/admin-settings.php';
+require_once get_template_directory() . '/inc/admin-dashboard.php';
 require_once get_template_directory() . '/inc/seed-vantix.php';
 
 add_action('after_setup_theme', function () {

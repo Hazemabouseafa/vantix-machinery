@@ -24,10 +24,27 @@ define( 'NONCE_SALT',       'vantix-prod-nonce-salt-change-me-8' );
 $table_prefix = 'wp_';
 define( 'WP_DEBUG', false );
 
-if ( isset( $_SERVER['HTTP_HOST'] ) ) {
+if ( ! defined( 'PLL_CACHE_HOME_URL' ) ) {
+    define( 'PLL_CACHE_HOME_URL', false );
+}
+
+if (
+    ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && false !== stripos( $_SERVER['HTTP_X_FORWARDED_PROTO'], 'https' ) ) ||
+    ( isset( $_SERVER['HTTP_X_FORWARDED_SSL'] ) && 'on' === strtolower( (string) $_SERVER['HTTP_X_FORWARDED_SSL'] ) ) ||
+    ( isset( $_SERVER['HTTP_CF_VISITOR'] ) && false !== stripos( $_SERVER['HTTP_CF_VISITOR'], 'https' ) )
+) {
+    $_SERVER['HTTPS'] = 'on';
+}
+
+$raw_host = $_SERVER['HTTP_X_FORWARDED_HOST'] ?? $_SERVER['HTTP_HOST'] ?? '';
+if ( $raw_host !== '' ) {
+    $host   = preg_replace( '/[^A-Za-z0-9.\-:]/', '', trim( explode( ',', (string) $raw_host )[0] ) );
     $scheme = ( ! empty( $_SERVER['HTTPS'] ) && $_SERVER['HTTPS'] !== 'off' ) ? 'https' : 'http';
-    define( 'WP_HOME', $scheme . '://' . $_SERVER['HTTP_HOST'] );
-    define( 'WP_SITEURL', $scheme . '://' . $_SERVER['HTTP_HOST'] );
+    if ( $host ) {
+        $_SERVER['HTTP_HOST'] = $host;
+        define( 'WP_HOME', $scheme . '://' . $host );
+        define( 'WP_SITEURL', $scheme . '://' . $host );
+    }
 }
 
 if ( ! defined( 'ABSPATH' ) ) {

@@ -38,6 +38,6 @@ RUN mkdir -p /var/www/seed/database /var/www/seed/uploads /var/www/html/wp-conte
 EXPOSE 80
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-    CMD curl -fsS -o /dev/null "http://127.0.0.1:${PORT:-80}/" || exit 1
+    CMD curl -fsS -o /dev/null "http://127.0.0.1:${PORT:-80}/healthz.php" || exit 1
 
 ENTRYPOINT ["/var/www/html/deploy/wp-entrypoint.sh"]

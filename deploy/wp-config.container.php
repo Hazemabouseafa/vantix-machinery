@@ -22,29 +22,54 @@ if ( ! defined( 'WP_DEFAULT_THEME' ) ) {
     define( 'WP_DEFAULT_THEME', 'vantix-machinery' );
 }
 
-// Handle Coolify Traefik / Caddy TLS termination
-if ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && false !== stripos( $_SERVER['HTTP_X_FORWARDED_PROTO'], 'https' ) ) {
+// Handle Coolify Traefik / Caddy / Nginx / Cloudflare TLS termination
+if (
+    ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && false !== stripos( $_SERVER['HTTP_X_FORWARDED_PROTO'], 'https' ) ) ||
+    ( isset( $_SERVER['HTTP_X_FORWARDED_SSL'] ) && 'on' === strtolower( (string) $_SERVER['HTTP_X_FORWARDED_SSL'] ) ) ||
+    ( isset( $_SERVER['HTTP_CF_VISITOR'] ) && false !== stripos( $_SERVER['HTTP_CF_VISITOR'], 'https' ) )
+) {
     $_SERVER['HTTPS'] = 'on';
+}
+
+// Never cache host-bound language URLs in Polylang across domains or container healthchecks
+if ( ! defined( 'PLL_CACHE_HOME_URL' ) ) {
+    define( 'PLL_CACHE_HOME_URL', false );
 }
 
 $env_home    = getenv( 'WP_HOME' );
 $env_siteurl = getenv( 'WP_SITEURL' );
 if ( $env_home ) {
-    define( 'WP_HOME', rtrim( $env_home, '/' ) );
+    define( 'WP_HOME', rtrim( trim( explode( ',', $env_home )[0] ), '/' ) );
 }
 if ( $env_siteurl ) {
-    define( 'WP_SITEURL', rtrim( $env_siteurl, '/' ) );
-} elseif ( PHP_SAPI !== 'cli' ) {
+    define( 'WP_SITEURL', rtrim( trim( explode( ',', $env_siteurl )[0] ), '/' ) );
+}
+if ( PHP_SAPI !== 'cli' && ( ! defined( 'WP_HOME' ) || ! defined( 'WP_SITEURL' ) ) ) {
     $scheme   = ( ! empty( $_SERVER['HTTPS'] ) && 'off' !== $_SERVER['HTTPS'] ) ? 'https' : 'http';
     $raw_host = $_SERVER['HTTP_X_FORWARDED_HOST'] ?? $_SERVER['HTTP_HOST'] ?? 'localhost';
     $raw_host = trim( explode( ',', (string) $raw_host )[0] );
     $host     = preg_replace( '/[^A-Za-z0-9.\-:]/', '', $raw_host ) ?: 'localhost';
-    if ( ! empty( $_SERVER['HTTP_X_FORWARDED_HOST'] ) ) {
-        $_SERVER['HTTP_HOST'] = $host;
+
+    // If an internal Docker healthcheck or local proxy hits 127.0.0.1/localhost on Coolify, prefer COOLIFY_URL
+    $host_only = strtolower( (string) preg_replace( '/:\d+$/', '', $host ) );
+    $coolify_url = getenv( 'COOLIFY_URL' ) ?: getenv( 'SERVICE_URL_WORDPRESS' ) ?: '';
+    if ( in_array( $host_only, array( 'localhost', '127.0.0.1' ), true ) && $coolify_url ) {
+        $first_coolify = rtrim( trim( explode( ',', $coolify_url )[0] ), '/' );
+        $parsed_c      = parse_url( $first_coolify );
+        if ( ! empty( $parsed_c['host'] ) ) {
+            $scheme = $parsed_c['scheme'] ?? $scheme;
+            $host   = $parsed_c['host'] . ( ! empty( $parsed_c['port'] ) ? ':' . $parsed_c['port'] : '' );
+        }
     }
+
+    $_SERVER['HTTP_HOST'] = $host;
     $origin = $scheme . '://' . $host;
-    if ( ! defined( 'WP_HOME' ) ) define( 'WP_HOME', $origin );
-    if ( ! defined( 'WP_SITEURL' ) ) define( 'WP_SITEURL', $origin );
+    if ( ! defined( 'WP_HOME' ) ) {
+        define( 'WP_HOME', $origin );
+    }
+    if ( ! defined( 'WP_SITEURL' ) ) {
+        define( 'WP_SITEURL', $origin );
+    }
 }
 
 define( 'WP_ENVIRONMENT_TYPE', getenv( 'WP_ENVIRONMENT_TYPE' ) ?: 'production' );

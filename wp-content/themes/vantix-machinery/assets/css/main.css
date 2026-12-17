@@ -531,3 +531,64 @@ p { margin: 0 0 1rem; max-width: 68ch; }
 .motion-ok.intro-owned [data-intro] .vx-subhero-title { animation: none; }
 @keyframes vx-intro-deadline { to { opacity: 1; transform: none; } }
 .line-mask { padding-block: 0.16em; margin-block: -0.16em; }
+
+/* Floating WhatsApp Action Button (RTL-aware via logical positioning) */
+.vx-wa-float {
+  position: fixed;
+  inset-inline-end: 1.35rem;
+  inset-block-end: 1.35rem;
+  z-index: 350;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 50px;
+  padding-block: 0;
+  padding-inline: 0.95rem 1.1rem;
+  border-radius: 999px;
+  background-color: #15803d;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(11, 37, 69, 0.24);
+  transition: transform 180ms var(--vx-ease-out), background-color 180ms ease;
+}
+.vx-wa-float .vx-ico-wa {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.vx-wa-float:focus-visible {
+  outline: 2px solid var(--vx-orange);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .vx-wa-float:hover {
+    background-color: #166534;
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 640px) {
+  .vx-wa-float {
+    inset-inline-end: 1rem;
+    inset-block-end: 1rem;
+    width: 52px;
+    height: 52px;
+    min-height: 52px;
+    padding: 0;
+    justify-content: center;
+  }
+  .vx-wa-float .vx-wa-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media print {
+  .vx-wa-float { display: none; }
+}

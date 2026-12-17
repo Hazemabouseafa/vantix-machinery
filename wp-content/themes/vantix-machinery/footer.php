@@ -88,13 +88,27 @@ $wa       = vx_opt('whatsapp', '201001234567');
                 <?php if ($youtube) : ?>
                     <a href="<?php echo esc_url($youtube); ?>" target="_blank" rel="noopener" aria-label="YouTube"><?php echo vantix_icon('youtube', 'vx-ico vx-ico-sm'); ?></a>
                 <?php endif; ?>
-                <?php if ($wa) : ?>
-                    <a href="https://wa.me/<?php echo esc_attr(preg_replace('/\D+/', '', $wa)); ?>" target="_blank" rel="noopener" aria-label="WhatsApp"><?php echo vantix_icon('phone', 'vx-ico vx-ico-sm'); ?></a>
+                <?php
+                $wa_digits = $wa ? preg_replace('/\D+/', '', (string) $wa) : '';
+                if ($wa_digits !== '') :
+                ?>
+                    <a href="https://wa.me/<?php echo esc_attr($wa_digits); ?>" target="_blank" rel="noopener" aria-label="WhatsApp"><?php echo vantix_icon('whatsapp', 'vx-ico vx-ico-sm'); ?></a>
                 <?php endif; ?>
             </div>
         </div>
     </div>
 </footer>
+
+<?php if ($wa_digits !== '') : ?>
+<a class="vx-wa-float"
+   href="https://wa.me/<?php echo esc_attr($wa_digits); ?>"
+   target="_blank"
+   rel="noopener"
+   aria-label="<?php echo esc_attr(vx_t('Chat on WhatsApp', 'تواصل معنا عبر واتساب')); ?>">
+    <?php echo vantix_icon('whatsapp', 'vx-ico vx-ico-wa'); ?>
+    <span class="vx-wa-label"><?php echo esc_html(vx_t('WhatsApp', 'واتساب')); ?></span>
+</a>
+<?php endif; ?>
 
 <!-- Reusable Accessible Product Details & Video Modal -->
 <dialog class="vx-modal" id="vx-product-modal" aria-labelledby="vx-modal-title">

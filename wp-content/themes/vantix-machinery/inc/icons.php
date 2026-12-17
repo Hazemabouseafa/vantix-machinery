@@ -78,6 +78,7 @@ function vantix_icon($name, $class = 'vx-ico') {
         'linkedin'      => '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.1M12 16v-5M12 12.5c0-1.1.9-1.5 2-1.5s2 .6 2 2v3"/>',
         'youtube'       => '<rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/>',
         'network'       => '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2L6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/>',
+        'whatsapp'      => '<path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/><path d="M9.3 8.8c.2-.4.4-.4.7-.4h.6c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3-.1.5.3.6.9 1.3 1.5 1.8.6.5 1.2.8 1.6 1 .2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.2.1.4.3.4.5v.6c0 .4-.2.8-.6 1-.5.3-1.2.4-2 .2-1.5-.3-3.1-1.3-4.3-2.6-1.2-1.3-2-2.8-2.2-4.1-.1-.7 0-1.3.4-1.7l.6-.6z"/>',
     ];
     $d = $paths[$name] ?? $paths['chevron-right'];
     $flip = in_array($name, ['chevron-right', 'arrow-right'], true) ? ' vx-ico-dir' : '';

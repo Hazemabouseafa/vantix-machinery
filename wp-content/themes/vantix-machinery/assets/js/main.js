@@ -2,6 +2,20 @@
 (function () {
   'use strict';
 
+  // 0. Guarantee direct mailto: links even behind Cloudflare Email Obfuscation / proxies
+  document.querySelectorAll('a.vx-mailto[data-eu][data-ed]').forEach(function (el) {
+    var u = el.getAttribute('data-eu');
+    var d = el.getAttribute('data-ed');
+    if (u && d) {
+      var addr = u + '@' + d;
+      el.setAttribute('href', 'mailto:' + addr);
+      var txt = el.querySelector('.vx-mailto-text');
+      if (txt && txt.textContent.indexOf('@') === -1) {
+        txt.textContent = addr;
+      }
+    }
+  });
+
   // 1. Mobile Drawer Dialog
   var drawer = document.getElementById('vx-mobile-drawer');
   var openBtn = document.getElementById('vx-drawer-open');

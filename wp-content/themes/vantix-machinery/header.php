@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) exit;
 $is_rtl = vx_is_rtl();
-$email  = vx_opt('contact_email', 'sales@vantixmachinery.com');
+$email  = vx_clean_email(vx_opt('contact_email', 'sales@vantixmachinery.com'));
 $phone  = vx_opt('contact_phone', '+20 100 123 4567');
 $quote_label = vx_opt('quote_btn', vx_t('Request a Quote', 'اطلب عرض سعر'));
 ?>
@@ -20,10 +20,12 @@ $quote_label = vx_opt('quote_btn', vx_t('Request a Quote', 'اطلب عرض سع
     <div class="vx-container vx-topbar-inner">
         <div class="vx-topbar-tag"><?php echo esc_html(vx_opt('tagline', vx_t('Your Partner in Industrial Solutions', 'شريكك في الحلول الصناعية'))); ?></div>
         <div class="vx-topbar-right">
-            <a class="vx-topbar-link" href="mailto:<?php echo esc_attr($email); ?>">
+            <!--email_off-->
+            <a class="vx-topbar-link vx-mailto" <?php echo vx_mailto_attrs($email); ?>>
                 <?php echo vantix_icon('envelope', 'vx-ico vx-ico-sm'); ?>
-                <span><?php echo esc_html($email); ?></span>
+                <span class="vx-mailto-text"><?php echo esc_html($email); ?></span>
             </a>
+            <!--/email_off-->
             <span class="vx-topbar-sep" aria-hidden="true">|</span>
             <a class="vx-topbar-link vx-num" href="tel:<?php echo esc_attr(preg_replace('/\s+/', '', $phone)); ?>" dir="ltr">
                 <?php echo vantix_icon('phone', 'vx-ico vx-ico-sm'); ?>

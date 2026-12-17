@@ -14,7 +14,7 @@ $s1_body    = vx_meta($pid, '_vx_sec1_body', '');
 $form_title = vx_meta($pid, '_vx_sec2_title', vx_t('Send Us a Message', 'أرسل لنا رسالة'));
 $submit_lbl = vx_meta($pid, '_vx_cta_btn', vx_t('Send Message', 'إرسال الرسالة'));
 
-$email   = vx_opt('contact_email', 'sales@vantixmachinery.com');
+$email   = vx_clean_email(vx_opt('contact_email', 'sales@vantixmachinery.com'));
 $phone   = vx_opt('contact_phone', '+20 100 123 4567');
 $address = vx_opt('address', vx_t('Industrial Zone, Cairo, Egypt', 'المنطقة الصناعية، القاهرة، مصر'));
 $linkedin = vx_opt('linkedin_url', 'https://www.linkedin.com');
@@ -46,11 +46,13 @@ vx_render_subpage_banner($hero_title, $hero_sub, $hero_img);
                     </div>
                 </li>
                 <li>
-                    <span class="vx-ico-circle"><?php echo vantix_icon('envelope', 'vx-ico'); ?></span>
+                    <!--email_off-->
+                    <a class="vx-ico-circle vx-mailto" <?php echo vx_mailto_attrs($email); ?> aria-label="<?php echo esc_attr($email); ?>"><?php echo vantix_icon('envelope', 'vx-ico'); ?></a>
                     <div>
                         <strong><?php echo esc_html(vx_t('Email', 'البريد الإلكتروني')); ?></strong>
-                        <a href="mailto:<?php echo esc_attr($email); ?>"><?php echo esc_html($email); ?></a>
+                        <a class="vx-mailto" <?php echo vx_mailto_attrs($email); ?>><span class="vx-mailto-text"><?php echo esc_html($email); ?></span></a>
                     </div>
+                    <!--/email_off-->
                 </li>
             </ul>
 

@@ -1,6 +1,6 @@
 <?php
 if (!defined('ABSPATH')) exit;
-$email    = vx_opt('contact_email', 'sales@vantixmachinery.com');
+$email    = vx_clean_email(vx_opt('contact_email', 'sales@vantixmachinery.com'));
 $phone    = vx_opt('contact_phone', '+20 100 123 4567');
 $address  = vx_opt('address', vx_t('Industrial Zone, Cairo, Egypt', 'المنطقة الصناعية، القاهرة، مصر'));
 $linkedin = vx_opt('linkedin_url', 'https://www.linkedin.com');
@@ -31,8 +31,12 @@ $wa       = vx_opt('whatsapp', '201001234567');
                     <a href="tel:<?php echo esc_attr(preg_replace('/\s+/', '', $phone)); ?>" class="vx-num" dir="ltr"><?php echo esc_html($phone); ?></a>
                 </li>
                 <li>
-                    <?php echo vantix_icon('envelope', 'vx-ico vx-ico-orange'); ?>
-                    <a href="mailto:<?php echo esc_attr($email); ?>"><?php echo esc_html($email); ?></a>
+                    <!--email_off-->
+                    <a class="vx-mailto" <?php echo vx_mailto_attrs($email); ?> style="display:inline-flex;align-items:flex-start;gap:0.55rem">
+                        <?php echo vantix_icon('envelope', 'vx-ico vx-ico-orange'); ?>
+                        <span class="vx-mailto-text"><?php echo esc_html($email); ?></span>
+                    </a>
+                    <!--/email_off-->
                 </li>
             </ul>
         </div>

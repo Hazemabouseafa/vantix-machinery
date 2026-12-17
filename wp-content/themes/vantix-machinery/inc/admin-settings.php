@@ -119,7 +119,8 @@ function vx_sanitize_settings($in) {
     foreach ($text_keys as $k) {
         $out[$k] = isset($in[$k]) ? sanitize_text_field($in[$k]) : '';
     }
-    $out['contact_email'] = isset($in['contact_email']) ? sanitize_email($in['contact_email']) : 'sales@vantixmachinery.com';
+    $raw_email = isset($in['contact_email']) ? preg_replace('/^mailto:\s*/i', '', trim((string) $in['contact_email'])) : '';
+    $out['contact_email'] = $raw_email !== '' ? sanitize_email($raw_email) : 'sales@vantixmachinery.com';
     foreach (['linkedin_url', 'youtube_url'] as $u) {
         $out[$u] = isset($in[$u]) ? esc_url_raw($in[$u]) : '';
     }

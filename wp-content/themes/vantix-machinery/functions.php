@@ -4,7 +4,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('VANTIX_VER', '1.0.0');
+define('VANTIX_VER', '1.0.2');
 
 require_once get_template_directory() . '/inc/icons.php';
 require_once get_template_directory() . '/inc/cpt-taxonomies.php';

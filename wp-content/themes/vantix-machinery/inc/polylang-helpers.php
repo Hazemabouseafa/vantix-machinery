@@ -35,6 +35,25 @@ function vx_opt($key, $default = '') {
     return $default;
 }
 
+function vx_clean_email($raw) {
+    $clean = preg_replace('/^mailto:\s*/i', '', trim((string) $raw));
+    $san   = sanitize_email($clean);
+    return $san !== '' ? $san : $clean;
+}
+
+function vx_mailto_attrs($raw) {
+    $addr  = vx_clean_email($raw);
+    $parts = explode('@', $addr, 2);
+    $u     = $parts[0] ?? '';
+    $d     = $parts[1] ?? '';
+    return sprintf(
+        'href="mailto:%s" data-eu="%s" data-ed="%s" dir="ltr"',
+        esc_attr($addr),
+        esc_attr($u),
+        esc_attr($d)
+    );
+}
+
 function vx_meta($post_id, $key, $default = '') {
     $val = get_post_meta($post_id, $key, true);
     if ($val === '' || $val === null) return $default;
